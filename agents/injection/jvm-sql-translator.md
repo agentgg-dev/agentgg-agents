@@ -64,6 +64,28 @@ where:
     - regex: '\.(?:write|append)\s*\(\s*"\s*(?:(?:AND|OR|NOT|LIKE|ILIKE|BETWEEN|ESCAPE|IS NULL|IS NOT NULL|ORDER BY|WHERE)\b|IN\s*\()'
       label: SQL operator fragment written to a writer or builder
   maxFilesPerBatch: 5
+liveProofRule: |
+  This is a backend bug. Drive it with direct HTTP requests through the
+  endpoint that accepts the filter, search, or sort expression; there is
+  usually no page to click. Get one benign request accepted first, so you know
+  the normal response shape.
+  The injected value is encoded into a larger construct: a function call, a
+  JSON path, a quoted operand. To reach SQL you must balance that construct,
+  not just close one quote. Close the string AND the enclosing call or group
+  the encoder opened, place your SQL at the boolean or WHERE level, and keep
+  the tail valid by reopening a matching construct or ending the statement
+  cleanly. A payload left inside the call's argument often changes the
+  argument's type and raises a resolution error before your SQL runs.
+  Choose the oracle to match what the endpoint reveals. Many data endpoints
+  answer a backend SQL error with a normal, empty success response, so an
+  error-based or difference-in-error-text oracle shows nothing. Prefer a time
+  oracle (a sleep whose duration you set, compared against the same request
+  with a zero delay) or a boolean oracle (a condition that changes which rows
+  return). Confirm only on a difference the application cannot produce on its
+  own: a response time that tracks your sleep value, or a row set that tracks a
+  condition over data the endpoint does not otherwise expose. Run the same
+  request with the attacker value replaced by a benign literal and show the
+  effect disappears.
 references:
   - CWE-89
   - 'OWASP-A03:2021'
