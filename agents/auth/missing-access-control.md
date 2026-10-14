@@ -64,6 +64,14 @@ where:
     - { regex: "['\"][^'\"]*/[^'\"]*[:{<]\\s*(id|pk|[A-Za-z]+Id|[A-Za-z]+[_-](id|pk))\\b", label: "Route path with a resource-id path parameter (IDOR-shaped)" }
     - { regex: "@(PathVariable|PathParam)\\b", label: "Spring / JAX-RS path-parameter binding" }
     - { semgrepRule: "shared/http-endpoints", label: "HTTP request handler (route declared by file position, not by a path string)" }
+liveProofRule: |
+  Use the lowest-privileged account the notes give, never the admin. The
+  effect is that account reaching another principal's resource, or a role it
+  must not have. Confirm the data returned is the other principal's, not the
+  attacker's own or a generic page.
+  A request the server refuses (an authorization error, a login redirect, an
+  empty or re-login response) is the control working: report 'refuted', name
+  the refusal, and stop. Do not retry variants of a refused request.
 references:
   - CWE-862
   - CWE-639

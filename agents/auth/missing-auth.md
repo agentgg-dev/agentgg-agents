@@ -168,6 +168,14 @@ where:
     - java
     - kt
     - py
+liveProofRule: |
+  The attack is the request sent with no session, so the effect is the
+  protected resource or action returned to an unauthenticated caller. Confirm
+  it is the real protected content, not a public page or an error. Show the
+  server can enforce auth elsewhere: a known-protected endpoint refuses the
+  same no-session request, so the gap is isolated to this endpoint.
+  If this endpoint itself redirects to login or returns an authorization error
+  with no session, a check exists: report 'refuted', name it, and stop.
 references:
   - CWE-306
   - 'OWASP-A01:2021'

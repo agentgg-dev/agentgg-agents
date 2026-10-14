@@ -82,6 +82,13 @@ where:
     - regex: if\s*\(\s*(verifyToken|verifyJwt|isAuthenticated|requireUser|assertAuth)\s*\(
       label: Async verifier potentially called without await
   maxFilesPerBatch: 5
+liveProofRule: |
+  The effect is reaching an authenticated or elevated state without valid
+  credentials, by the specific weakness the finding names. Show the protected
+  state is actually reached, not only that the request was accepted.
+  The control is the same request with the bypass removed. If it is refused, or
+  the weakness is not reachable in this deployment, report 'refuted', name the
+  reason, and stop.
 references:
   - CWE-287
   - CWE-305

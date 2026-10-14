@@ -242,6 +242,13 @@ where:
     - regex: setSigningKey\s*\(
       label: setSigningKey (verify algorithm pinning)
   maxFilesPerBatch: 5
+liveProofRule: |
+  The effect is a token you crafted being accepted and granting access or
+  claims a legitimate token would not (an unsigned or 'alg:none' token
+  accepted, a wrong-key signature accepted, an expired or wrong-audience token
+  accepted). Show the protected response, not only a 200. Pair it with a
+  control that a deliberately bad token is rejected.
+  If the forged token is rejected, report 'refuted', name the check, and stop.
 references:
   - CWE-345
   - CWE-347
