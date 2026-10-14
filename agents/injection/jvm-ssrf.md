@@ -85,6 +85,23 @@ where:
     - regex: 'HttpRequest\.newBuilder\s*\(\)|URI\.create\s*\([^")][^)]*\)'
       label: Java 11 HttpClient / URI.create with variable
   maxFilesPerBatch: 5
+liveProofRule: |
+  SSRF is a backend bug. Drive the sink with direct HTTP requests, not browser
+  navigation; there is usually no page to click. Get one request accepted
+  first: send the session and any CSRF token, and an Accept header the endpoint
+  will serve. A request the endpoint rejects on its own terms (a 4xx for a bad
+  parameter or an unaccepted media type) is not a refutation; fix the request
+  and retry.
+  The effect is the SERVER issuing a request to a host you chose, so prove it
+  with a difference the client cannot fake. Point the sink at an unroutable
+  internal address and at a reachable external one: a multi-second server-side
+  connect timeout on the internal target, against a fast reply from the
+  external one, shows the server made the connection. A status or error body
+  from an internal-only address (loopback, a private range, link-local, or the
+  cloud metadata endpoint) that you cannot reach directly is the same proof.
+  Reaching an internal host is the effect; a fast error from a public host is
+  not. Run the same request with the attacker URL removed and show the fetch
+  does not happen.
 references:
   - CWE-918
   - 'OWASP-A10:2021'
