@@ -93,6 +93,14 @@ add database-specific functions and operators, and those encoders
 often build their fragment by hand. Read the base class first to learn
 the safe path, then check each override and helper against it.
 
+**Reachability:** a query language exposes its functions and operators
+by name. The parser looks each name up in a registry, factory, or
+service loader while it reads the expression, and the translator
+declares which of them it can encode. A client can call any declared
+function with arguments of their choice, so the source has no direct
+call site to find. The translator's list of supported functions is the
+evidence that an encoder branch takes client input.
+
 ## What to look for
 
 **Function and operator encoders that skip the literal writer.**
@@ -162,7 +170,8 @@ Flag when ALL of the following hold:
    parameter, a request body, a query language a service accepts, or
    a public translation API. In a library, the public entry point of
    the translator is the trust boundary, because services built on it
-   pass client filters through unchanged.
+   pass client filters through unchanged. Every function and operator
+   the translator declares as supported is part of that input.
 
 ## What to ignore
 
