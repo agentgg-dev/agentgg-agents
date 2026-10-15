@@ -160,6 +160,25 @@ where:
     - regex: '["'']<[a-zA-Z/!][^\n]*?["''][ \t]*\+|\+[ \t]*["'']<[a-zA-Z/!]'
       label: HTML string concatenated with an expression
   maxFilesPerBatch: 5
+liveProofRule: |
+  The value lands in HTML, so the payload must match the exact context it is
+  reflected into, or it will not run:
+  - In the HTML body between tags: inject an element that carries an event
+    handler (for example an image element with an onerror handler). A reflected
+    value written as a <script> element often will not run, so prefer the
+    handler.
+  - Inside an existing <script> block: close that block first, then inject an
+    element with an event handler.
+  - Inside an HTML attribute: close the attribute and its tag first, or add an
+    event-handler attribute.
+  - Inside a JavaScript string: close the quote and the statement first.
+  Reflection is not the effect. A payload that comes back but does not run
+  proves nothing, and a response the browser does not render as HTML (JSON or
+  XML), or one that fails to parse, is not execution. Where the value is
+  reflected in a server response, confirm it returns unescaped in that position
+  (its angle brackets and quotes are intact, not entity-encoded); in every case
+  confirm the injected code runs. The control is the same request with a benign
+  value: it comes back absent or encoded, and nothing runs.
 references:
   - CWE-79
   - 'OWASP-A03:2021'
